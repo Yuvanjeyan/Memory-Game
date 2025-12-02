@@ -1,0 +1,256 @@
+/* body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.netflix-container {
+    width: 800px;
+    padding: 20px;
+    border-radius: 10px;
+    row-gap: 15px;
+}
+
+.series-container {
+    display: grid;
+    grid-template-rows: 125px 125px 125px;
+    grid-template-columns: 200px 200px 200px 200px;
+    grid-gap: 20px 10px;
+    place-items: center;
+}
+
+.heading {
+    text-align: center;
+}
+
+.series {
+    justify-items: center;
+    display: flex;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+}
+
+.out-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.in-img {
+    height: 125px;
+    width: 125px;
+    border-radius: 10px;
+    border-radius: 50%;
+    transform: rotate(90deg);
+    transition: all ease-in 0.25s;
+    mix-blend-mode: multiply;
+}
+
+.button-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.processBtn {
+    background-color: #E50914;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 0 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.processBtn:hover {
+    background-color: #B0060F;
+} */
+
+/* reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: #fff;
+    color: #111;
+}
+
+/* center outer container */
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+}
+
+/* main board */
+.netflix-container {
+    width: 100%;
+    max-width: 980px;
+    /* gives room for 4 columns and spacing */
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* heading */
+.heading {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.deck-heading {
+    font-size: 34px;
+    font-weight: 700;
+}
+
+/* grid: 4 columns x 3 rows */
+.series-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* each cell centers a fixed-size card */
+    gap: 34px 28px;
+    justify-items: center;
+    align-items: center;
+}
+
+/* each card wrapper: fixed square to control image placement */
+.series {
+    width: 140px;
+    height: 140px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    perspective: 900px;
+    /* ready for flip animation if you add it */
+}
+
+/* common image rules so both overlay exactly */
+.series img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    backface-visibility: hidden;
+}
+
+/* ---- OUTER IMAGE: card back (Netflix icon) ---- */
+.out-img {
+    z-index: 2;
+    background: #000;
+    /* ensure dark background behind icon */
+    padding: 12px;
+    /* space so the icon isn't edge-to-edge */
+    object-fit: contain;
+    /* keep the netflix icon sized properly */
+    transition: transform 240ms ease, opacity 240ms ease;
+}
+
+/* ---- INNER IMAGE: show art / front ---- */
+.in-img {
+    z-index: 1;
+    mix-blend-mode: multiply;
+    transform: rotate(90deg) scale(1.02);
+    transition: transform 240ms ease, opacity 240ms ease;
+    filter: saturate(1.05) contrast(1.02);
+}
+
+/* button area */
+.button-container {
+    text-align: center;
+    margin-top: 22px;
+}
+
+.processBtn {
+    background-color: #E50914;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 0 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.2s ease, transform 0.12s ease;
+}
+
+.processBtn:hover {
+    background-color: #B0060F;
+    transform: translateY(-1px);
+}
+
+/* responsive: use 3 columns on smaller screens and scale cards down */
+@media (max-width: 820px) {
+    .series-container {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+    }
+
+    .series {
+        width: 120px;
+        height: 120px;
+    }
+
+    .series img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .out-img {
+        padding: 10px;
+    }
+
+    .deck-heading {
+        font-size: 26px;
+    }
+}
+
+/* very small screens: 2 columns */
+@media (max-width: 520px) {
+    .series-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .series {
+        width: 100px;
+        height: 100px;
+    }
+
+    .series img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .out-img {
+        padding: 8px;
+    }
+
+    .deck-heading {
+        font-size: 20px;
+    }
+}
