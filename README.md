@@ -46,6 +46,7 @@ Total Moves
 Points Earned
 
 📂 **Project Structure**
+
 project-folder/
 │
 ├── index.html
