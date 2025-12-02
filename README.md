@@ -45,15 +45,6 @@ Total Moves
 
 Points Earned
 
-📂 **Project Structure**
-
-project-folder/
-│
-├── index.html
-├── style.css        → Styling for the game (rectangular card deck look)
-├── main.js          → Game logic (flip, match, shuffle, scoring)
-└── README.md        → Project documentation
-
 🧩 **How It Works**
 1️⃣ **Game Board**
 
